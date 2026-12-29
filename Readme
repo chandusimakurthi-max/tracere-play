@@ -1,0 +1,41 @@
+# TraceReplay — Time-Travel Debugger & Sandbox for AI Agents
+
+**Record • Fork at any step • Side-by-Side Diff**
+
+TraceReplay is a single-file, zero-setup interactive debugger and sandbox for inspecting, forking, and stress-testing multi-step AI agent execution traces directly in the browser.
+
+> **Live Demo:** `https://<your-username>.github.io/tracereplay/` *(enable GitHub Pages to activate)*
+
+---
+
+## Why TraceReplay?
+Debugging AI agents is hard when a single bad tool response or prompt tweak forces you to re-run the entire chain. TraceReplay solves this with **time-travel debugging**:
+
+- **Pause & Fork at Any Step:** Modify the system prompt or swap a tool's raw JSON output at step `N`. All steps before `N` stay **cached (`0 ms`, `$0.00`)** while downstream steps re-execute reactively.
+- **One-Click Fault Injection:** Stress-test agent guardrails against realistic production failures without touching a backend.
+- **Side-by-Side Diff & Automated Gates:** Instantly compare the original run vs. the forked run with line-level diffs, latency charts, token/cost deltas, and automated JSON schema validation.
+
+---
+
+## Key Features
+- **3 Pre-Loaded 5-Step Agent Scenarios:**
+  - *Customer Refund Agent* (`gpt-4o-mini`, `RefundDecisionV1`)
+  - *RAG Policy QA Agent* (`gemini-2.5-flash`, `PolicyAnswerV1`)
+  - *Flight Rebooking Agent* (`claude-3.5-sonnet`, `RebookResultV1`)
+- **Simulated Live Recording:** Watch an agent trace record step-by-step into a portable `trace.json` artifact.
+- **Fault Injection Presets:** Test `500 Timeout`, `Bad API Payload`, `429 Rate Limit`, `Empty Result []`, and `High-Risk / Unverified` responses in one click.
+- **Fallback Guardrail Toggle:** Inject strict anti-hallucination fallback instructions into the system prompt and re-fork to watch failing schemas flip to **PASS**.
+- **Interactive Diff & Telemetry:**
+  - Side-by-side JSON diff highlighting added/modified/removed lines.
+  - Per-step latency comparison bar chart powered by **Chart.js**.
+  - Cost (`USD`), token count, and latency delta summaries.
+- **Portable `trace.json` (Import / Export):** Inspect Original, Forked, or Full Bundle JSON views, copy to clipboard, download as a file, or import your own trace JSON.
+
+---
+
+## Quick Start (Zero Setup)
+TraceReplay is a single self-contained HTML file with no build step, backend, or package manager required.
+
+1. Download or clone this repository:
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/tracereplay.git
